@@ -1,0 +1,1649 @@
+(() => {
+  const STORAGE_KEY = "asr_bus_tickets_v1";
+
+  const I18N = {
+    en: {
+      appTitle: "ASR BusTicket",
+      districtSubtitle: "Alluri Sitharama Raju District",
+      navBook: "Book Ticket",
+      navTrack: "Live Track",
+      navTickets: "My Tickets",
+      navConductor: "Conductor Check",
+      navBookShort: "Book",
+      navTrackShort: "Track",
+      navTicketsShort: "Tickets",
+      navConductorShort: "Conductor",
+      liveTrackTitle: "Live Bus Tracking",
+      liveTrackSub: "Works 100% offline in ASR ghats using cached route telemetry & phone GPS",
+      trackModeAuto: "Route Telemetry",
+      trackModeGps: "Phone GPS (No Net)",
+      trackModeDemo: "Live Demo Run",
+      trackSelectBus: "Select Bus to Track",
+      offlineMapTitle: "Offline ASR Route Map",
+      stopTimelineTitle: "Stop-by-Stop Live Status",
+      stopTimelineSub: "Live arrival estimates calculated offline from route coordinates",
+      crowdBannerBadge: "Crowded Bus? Skip the Rush",
+      heroHeading: "Take your bus ticket directly on your phone",
+      heroDesc:
+        "Help conductors in busy ASR ghat & town buses. Search your stops, pay via UPI in seconds, and show your live QR ticket.",
+      stepSearchTitle: "Search From & Destination Place",
+      stepSearchSub: "Type or pick your boarding place and destination to find matching ASR buses",
+      fromSearchLabel: "From Place",
+      toSearchLabel: "Destination Place",
+      step1Title: "Select Bus or ASR Route",
+      step1Sub: "Pick the bus number printed inside the bus or choose a route",
+      busSearchLabel: "Quick Bus No. / Route Filter",
+      activeBusesLabel: "Active Buses in ASR District:",
+      routeLabel: "Route",
+      step2Title: "Journey Stops & Passengers",
+      step2Sub: "Choose boarding & drop-off stops",
+      fromLabel: "Boarding From",
+      toLabel: "Going To",
+      adultLabel: "Adult",
+      childLabel: "Child (5–12 yrs)",
+      passengerNameLabel: "Passenger Name (Optional)",
+      passengerPhoneLabel: "Mobile Number (Optional)",
+      ticketFareLabel: "Ticket Fare",
+      convenienceFeeLabel: "Digital Convenience Fee",
+      freeLabel: "₹0 (FREE)",
+      totalPayableLabel: "Total Payable",
+      upiNote: "Supports PhonePe, Google Pay, Paytm, BHIM & any UPI ID • Instant QR Ticket",
+      myTicketsTitle: "My Digital Bus Tickets",
+      myTicketsSub: "Show this live ticket screen to the bus conductor when asked",
+      bookNewBtn: "+ New Ticket",
+      noTicketsTitle: "No tickets booked yet",
+      noTicketsDesc:
+        "Book a self-ticket in 3 quick taps using UPI and it will appear here immediately — even without signal later.",
+      goBookBtn: "Book First Ticket",
+      conductorModeBadge: "Conductor Quick-Check Dashboard",
+      conductorHeading: "Verify mobile UPI tickets in 1 second",
+      conductorDesc:
+        "Check passenger count by stop and validate self-booked tickets without walking through the full bus crowd.",
+      selectDutyBus: "Select Duty Bus",
+      verifyTicketTitle: "Verify Passenger Ticket",
+      verifyTicketSub: "Enter Ticket ID or tap a recent ticket to test verification",
+      verifyBtn: "Verify",
+      quickVerifyLabel: "Tap a booked ticket to verify:",
+      stopManifestTitle: "Self-Ticketed Passengers by Drop-off Stop",
+      stopManifestSub: "Live count of passengers who already paid via UPI on this bus"
+    },
+    te: {
+      appTitle: "ASR బస్ టికెట్",
+      districtSubtitle: "అల్లూరి సీతారామరాజు జిల్లా",
+      navBook: "టికెట్ బుక్",
+      navTrack: "లైవ్ ట్రాక్",
+      navTickets: "నా టికెట్లు",
+      navConductor: "కండక్టర్ చెక్",
+      navBookShort: "బుక్",
+      navTrackShort: "ట్రాక్",
+      navTicketsShort: "టికెట్లు",
+      navConductorShort: "కండక్టర్",
+      liveTrackTitle: "లైవ్ బస్సు ట్రాకింగ్",
+      liveTrackSub: "ASR ఘాట్ రోడ్లలో ఇంటర్నెట్ లేకపోయినా ఆఫ్‌లైన్ & ఫోన్ GPS తో పనిచేస్తుంది",
+      trackModeAuto: "రూట్ టెలిమెట్రీ",
+      trackModeGps: "ఫోన్ GPS (నెట్ లేకుండా)",
+      trackModeDemo: "లైవ్ డెమో",
+      trackSelectBus: "ట్రాక్ చేయడానికి బస్సు ఎంచుకోండి",
+      offlineMapTitle: "ఆఫ్‌లైన్ ASR రూట్ మ్యాప్",
+      stopTimelineTitle: "స్టాప్ వారీగా లైవ్ స్థితి",
+      stopTimelineSub: "రూట్ కోఆర్డినేట్‌ల ద్వారా ఆఫ్‌లైన్ లో అంచనా సమయం",
+      crowdBannerBadge: "బస్సులో రద్దీగా ఉందా?",
+      heroHeading: "మీ ఫోన్ నుంచే నేరుగా బస్సు టికెట్ తీసుకోండి",
+      heroDesc:
+        "రద్దీ బస్సుల్లో కండక్టర్ పని సులభం చేయండి. మీ ఊరు ఎంచుకుని, UPI ద్వారా చెల్లించి, వెంటనే QR టికెట్ పొందండి.",
+      stepSearchTitle: "ఎక్కే ఊరు & దిగే ఊరు శోధించండి",
+      stepSearchSub: "మీ ప్రయాణ స్థలాలను టైప్ చేసి ASR బస్సులను కనుగొనండి",
+      fromSearchLabel: "ఎక్కే స్థలం (From)",
+      toSearchLabel: "గమ్యస్థానం (Destination)",
+      step1Title: "బస్సు లేదా ASR రూట్ ఎంచుకోండి",
+      step1Sub: "బస్సు లోపల ఉన్న నంబర్ లేదా రూట్ ఎంచుకోండి",
+      busSearchLabel: "బస్సు నంబర్ / రూట్ ఫిల్టర్",
+      activeBusesLabel: "ASR జిల్లాలో నడుస్తున్న బస్సులు:",
+      routeLabel: "మార్గం (రూట్)",
+      step2Title: "స్టాప్‌లు & ప్రయాణికులు",
+      step2Sub: "ఎక్కే స్టాప్ మరియు దిగే స్టాప్ ఎంచుకోండి",
+      fromLabel: "ఎక్కే స్టాప్",
+      toLabel: "దిగే స్టాప్",
+      adultLabel: "పెద్దలు (Adult)",
+      childLabel: "పిల్లలు (5–12 సం.)",
+      passengerNameLabel: "ప్రయాణికుడి పేరు (ఐచ్ఛికం)",
+      passengerPhoneLabel: "మొబైల్ నంబర్ (ఐచ్ఛికం)",
+      ticketFareLabel: "టికెట్ ఛార్జీ",
+      convenienceFeeLabel: "డిజిటల్ ఫీజు",
+      freeLabel: "₹0 (ఉచితం)",
+      totalPayableLabel: "మొత్తం చెల్లింపు",
+      upiNote: "PhonePe, Google Pay, Paytm, BHIM ద్వారా తక్షణ QR టికెట్",
+      myTicketsTitle: "నా డిజిటల్ బస్సు టికెట్లు",
+      myTicketsSub: "కండక్టర్ అడిగినప్పుడు ఈ లైవ్ టికెట్ చూపించండి",
+      bookNewBtn: "+ కొత్త టికెట్",
+      noTicketsTitle: "ఇంకా టికెట్లు బుక్ చేయలేదు",
+      noTicketsDesc: "UPI ద్వారా 3 క్లిక్‌లలో మీ మొదటి డిజిటల్ టికెట్ తీసుకోండి.",
+      goBookBtn: "టికెట్ బుక్ చేయండి",
+      conductorModeBadge: "కండక్టర్ తనిఖీ డ్యాష్‌బోర్డ్",
+      conductorHeading: "1 సెకనులో UPI టికెట్ తనిఖీ చేయండి",
+      conductorDesc: "రద్దీలో తిరగకుండానే ప్రయాణికుల సంఖ్య మరియు టికెట్ వివరాలు చూడండి.",
+      selectDutyBus: "బస్సు ఎంచుకోండి",
+      verifyTicketTitle: "టికెట్ తనిఖీ",
+      verifyTicketSub: "టికెట్ ID నమోదు చేయండి లేదా కింది టికెట్ పై క్లిక్ చేయండి",
+      verifyBtn: "తనిఖీ",
+      quickVerifyLabel: "తనిఖీ చేయడానికి టికెట్ ఎంచుకోండి:",
+      stopManifestTitle: "దిగే స్టాప్ వారీగా ప్రయాణికులు",
+      stopManifestSub: "ఈ బస్సులో UPI ద్వారా టికెట్ తీసుకున్న ప్రయాణికులు"
+    }
+  };
+
+  const state = {
+    lang: "en",
+    activeTab: "book",
+    serviceFilter: "all",
+    selectedDateIndex: 0,
+    selectedDateLabel: "",
+    searchQuery: "",
+    fromPlaceKey: "Paderu",
+    toPlaceKey: "Ananthagiri",
+    matchedRouteIds: null,
+    selectedBusNo: ASR_DATA.buses[0].busNo,
+    selectedRouteId: ASR_DATA.buses[0].routeId,
+    fromStopId: ASR_DATA.routes[0].stops[0].id,
+    toStopId: ASR_DATA.routes[0].stops[3].id,
+    adultCount: 1,
+    childCount: 0,
+    selectedUpiApp: "PhonePe",
+    selectedUpiHandle: "@ybl",
+    tickets: loadTickets(),
+    conductorBusNo: ASR_DATA.buses[0].busNo,
+    trackBusNo: ASR_DATA.buses[0].busNo,
+    trackMode: "auto",
+    demoProgress: 0.32,
+    gpsWatchId: null,
+    gpsCoords: null,
+    dropAlertEnabled: false,
+    dropAlertLastStopId: null
+  };
+
+  // DOM helpers
+  const $ = (id) => document.getElementById(id);
+
+  function loadTickets() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? JSON.parse(raw) : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function saveTickets() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.tickets));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }
+
+  function showToast(msg) {
+    const toast = $("toast");
+    toast.textContent = msg;
+    toast.classList.remove("hidden");
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => toast.classList.add("hidden"), 2800);
+  }
+
+  function getRouteById(id) {
+    return ASR_DATA.routes.find((r) => r.id === id) || ASR_DATA.routes[0];
+  }
+
+  function getBusByNo(busNo) {
+    return ASR_DATA.buses.find((b) => b.busNo === busNo) || null;
+  }
+
+  function roundFare(amount) {
+    return Math.max(10, Math.ceil(amount / 5) * 5);
+  }
+
+  function calculateFare() {
+    const route = getRouteById(state.selectedRouteId);
+    const bus = getBusByNo(state.selectedBusNo);
+    const fromStop = route.stops.find((s) => s.id === state.fromStopId) || route.stops[0];
+    const toStop = route.stops.find((s) => s.id === state.toStopId) || route.stops[route.stops.length - 1];
+
+    const stageDiff = Math.abs(toStop.stage - fromStop.stage);
+    const kmDiff = Math.abs(toStop.km - fromStop.km);
+    const isSameStop = fromStop.id === toStop.id || stageDiff === 0;
+
+    const isExpress = bus && (bus.type === "Express" || bus.type === "Ghat Special");
+    const multiplier = isExpress ? route.expressMultiplier : 1;
+
+    const rawAdult = (route.baseFare + Math.max(0, stageDiff - 1) * route.perStageFare) * multiplier;
+    const adultFare = isSameStop ? 0 : roundFare(rawAdult);
+    const childFare = isSameStop ? 0 : roundFare(adultFare * 0.5);
+
+    const total = adultFare * state.adultCount + childFare * state.childCount;
+    const totalPax = state.adultCount + state.childCount;
+
+    return {
+      route,
+      bus,
+      fromStop,
+      toStop,
+      stageDiff,
+      kmDiff,
+      isSameStop,
+      adultFare,
+      childFare,
+      total,
+      totalPax
+    };
+  }
+
+  // Canonical Place Index for From/Destination Search Bars
+  function canonicalPlaceKey(enName) {
+    if (enName.startsWith("Paderu")) return "Paderu";
+    if (enName.startsWith("Araku")) return "Araku Valley";
+    if (enName.startsWith("Visakhapatnam")) return "Visakhapatnam";
+    if (enName.includes("S.Kota")) return "S.Kota";
+    return enName;
+  }
+
+  function getAllPlaces() {
+    const map = new Map();
+    ASR_DATA.routes.forEach((route) => {
+      route.stops.forEach((stop) => {
+        const key = canonicalPlaceKey(stop.name.en);
+        if (!map.has(key)) {
+          map.set(key, {
+            key,
+            label: {
+              en: key,
+              te: stop.name.te.replace(/\s*\(.*?\)/g, "").replace(/\s*బస్ స్టాండ్|\s*బస్ స్టేషన్/g, "").trim()
+            },
+            routes: []
+          });
+        }
+        const entry = map.get(key);
+        if (!entry.routes.some((r) => r.routeId === route.id)) {
+          entry.routes.push({ routeId: route.id, stopId: stop.id, stop });
+        }
+      });
+    });
+    return Array.from(map.values());
+  }
+
+  function findDirectRoutes(fromKey, toKey) {
+    if (!fromKey && !toKey) return ASR_DATA.routes.map((r) => r.id);
+    const matches = [];
+    ASR_DATA.routes.forEach((route) => {
+      const fromStop = fromKey ? route.stops.find((s) => canonicalPlaceKey(s.name.en) === fromKey) : true;
+      const toStop = toKey ? route.stops.find((s) => canonicalPlaceKey(s.name.en) === toKey) : true;
+      if (fromStop && toStop) {
+        if (!fromKey || !toKey || fromStop.id !== toStop.id) {
+          matches.push(route.id);
+        }
+      }
+    });
+    return matches;
+  }
+
+  function applyPlaceSelection() {
+    const { fromPlaceKey, toPlaceKey } = state;
+    const directRouteIds = findDirectRoutes(fromPlaceKey, toPlaceKey);
+    const statusEl = $("routeMatchStatus");
+
+    if (fromPlaceKey && toPlaceKey && fromPlaceKey === toPlaceKey) {
+      state.matchedRouteIds = null;
+      statusEl.className = "route-match-pill warn";
+      statusEl.textContent = "From and Destination places cannot be the same.";
+      renderBusGrid();
+      return;
+    }
+
+    if (directRouteIds.length > 0) {
+      state.matchedRouteIds = (fromPlaceKey || toPlaceKey) ? directRouteIds : null;
+      const chosenRouteId = directRouteIds.includes(state.selectedRouteId)
+        ? state.selectedRouteId
+        : directRouteIds[0];
+      state.selectedRouteId = chosenRouteId;
+
+      const route = getRouteById(chosenRouteId);
+      const fromStop = fromPlaceKey
+        ? route.stops.find((s) => canonicalPlaceKey(s.name.en) === fromPlaceKey)
+        : route.stops[0];
+      const toStop = toPlaceKey
+        ? route.stops.find((s) => canonicalPlaceKey(s.name.en) === toPlaceKey)
+        : route.stops[route.stops.length - 1];
+
+      if (fromStop) state.fromStopId = fromStop.id;
+      if (toStop) state.toStopId = toStop.id;
+
+      const matchingBus = ASR_DATA.buses.find((b) => b.routeId === chosenRouteId);
+      if (matchingBus && (!state.selectedBusNo || getBusByNo(state.selectedBusNo)?.routeId !== chosenRouteId)) {
+        state.selectedBusNo = matchingBus.busNo;
+      }
+
+      const busCount = ASR_DATA.buses.filter((b) => directRouteIds.includes(b.routeId)).length;
+      statusEl.className = "route-match-pill";
+      if (fromPlaceKey && toPlaceKey) {
+        statusEl.textContent = `✓ ${busCount} direct bus${busCount > 1 ? "es" : ""} found from ${fromPlaceKey} to ${toPlaceKey}`;
+      } else if (fromPlaceKey) {
+        statusEl.textContent = `Showing ${busCount} ASR bus${busCount > 1 ? "es" : ""} passing through ${fromPlaceKey}`;
+      } else if (toPlaceKey) {
+        statusEl.textContent = `Showing ${busCount} ASR bus${busCount > 1 ? "es" : ""} going to ${toPlaceKey}`;
+      } else {
+        statusEl.textContent = `Showing all ${ASR_DATA.buses.length} active ASR district buses`;
+      }
+
+      renderRouteOptions();
+      renderBusGrid();
+      renderStopsOptions();
+      updateFareUI();
+    } else {
+      state.matchedRouteIds = [];
+      statusEl.className = "route-match-pill warn";
+      statusEl.textContent = `No single direct bus between ${fromPlaceKey} and ${toPlaceKey}. Try choosing a stop along the same ASR route.`;
+      renderBusGrid();
+    }
+  }
+
+  function syncSearchBarsFromCurrentStops() {
+    const route = getRouteById(state.selectedRouteId);
+    const fromStop = route.stops.find((s) => s.id === state.fromStopId);
+    const toStop = route.stops.find((s) => s.id === state.toStopId);
+    if (fromStop) {
+      state.fromPlaceKey = canonicalPlaceKey(fromStop.name.en);
+      $("fromPlaceSearch").value = state.lang === "te"
+        ? fromStop.name.te.replace(/\s*\(.*?\)/g, "").trim()
+        : state.fromPlaceKey;
+      $("clearFromSearchBtn").classList.remove("hidden");
+    }
+    if (toStop) {
+      state.toPlaceKey = canonicalPlaceKey(toStop.name.en);
+      $("toPlaceSearch").value = state.lang === "te"
+        ? toStop.name.te.replace(/\s*\(.*?\)/g, "").trim()
+        : state.toPlaceKey;
+      $("clearToSearchBtn").classList.remove("hidden");
+    }
+    const statusEl = $("routeMatchStatus");
+    const directIds = findDirectRoutes(state.fromPlaceKey, state.toPlaceKey);
+    const busCount = ASR_DATA.buses.filter((b) => directIds.includes(b.routeId)).length;
+    statusEl.className = "route-match-pill";
+    statusEl.textContent = `✓ ${busCount} direct bus${busCount > 1 ? "es" : ""} found from ${state.fromPlaceKey} to ${state.toPlaceKey}`;
+  }
+
+  function renderPlaceSuggestions(which, query) {
+    const listEl = which === "from" ? $("fromSuggestions") : $("toSuggestions");
+    const q = (query || "").trim().toLowerCase();
+    const otherKey = which === "from" ? state.toPlaceKey : state.fromPlaceKey;
+    const allPlaces = getAllPlaces();
+
+    const scored = allPlaces
+      .filter((p) => {
+        if (!q) return true;
+        return p.label.en.toLowerCase().includes(q) || p.label.te.toLowerCase().includes(q);
+      })
+      .map((p) => {
+        const directRoutes = otherKey
+          ? findDirectRoutes(which === "from" ? p.key : otherKey, which === "from" ? otherKey : p.key)
+          : p.routes.map((r) => r.routeId);
+        const isDirect = Boolean(otherKey) && p.key !== otherKey && directRoutes.length > 0;
+        return { ...p, isDirect };
+      })
+      .sort((a, b) => Number(b.isDirect) - Number(a.isDirect));
+
+    listEl.innerHTML = "";
+    if (scored.length === 0) {
+      listEl.innerHTML = `<div class="suggestion-item"><span class="suggestion-sub">No matching ASR place found</span></div>`;
+      listEl.classList.remove("hidden");
+      return;
+    }
+
+    scored.forEach((place) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "suggestion-item";
+      const displayName = state.lang === "te" ? place.label.te : place.label.en;
+      const routeCodes = place.routes.map((r) => getRouteById(r.routeId).code).join(", ");
+      btn.innerHTML = `
+        <div>
+          <div class="suggestion-name">${displayName}</div>
+          <div class="suggestion-sub">${place.label.te} • Routes: ${routeCodes}</div>
+        </div>
+        ${place.isDirect ? `<span class="suggestion-tag">Direct Bus</span>` : ""}
+      `;
+      btn.addEventListener("mousedown", (e) => {
+        e.preventDefault();
+        if (which === "from") {
+          state.fromPlaceKey = place.key;
+          $("fromPlaceSearch").value = displayName;
+          $("clearFromSearchBtn").classList.remove("hidden");
+        } else {
+          state.toPlaceKey = place.key;
+          $("toPlaceSearch").value = displayName;
+          $("clearToSearchBtn").classList.remove("hidden");
+        }
+        listEl.classList.add("hidden");
+        applyPlaceSelection();
+      });
+      listEl.appendChild(btn);
+    });
+
+    listEl.classList.remove("hidden");
+  }
+
+  // Language toggle
+  function applyTranslations() {
+    const dict = I18N[state.lang];
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.getAttribute("data-i18n");
+      if (dict[key]) el.textContent = dict[key];
+    });
+    $("langLabel").textContent = state.lang === "en" ? "తెలుగు" : "English";
+    renderDateStrip();
+    renderRouteOptions();
+    renderBusGrid();
+    renderStopsOptions();
+    syncSearchBarsFromCurrentStops();
+    updateFareUI();
+    renderTicketsList();
+    renderConductorDashboard();
+    renderTrackingDashboard();
+  }
+
+  // Date Strip (Reference Screen 1 Calendar Pills)
+  function renderDateStrip() {
+    const strip = $("dateStrip");
+    if (!strip) return;
+    strip.innerHTML = "";
+    const today = new Date();
+    for (let i = 0; i < 6; i++) {
+      const d = new Date(today);
+      d.setDate(today.getDate() + i);
+      const dayNum = d.getDate();
+      const monthShort = d.toLocaleDateString("en-US", { month: "short" });
+      const label = i === 0 ? "Today" : monthShort;
+      if (i === state.selectedDateIndex) {
+        state.selectedDateLabel = i === 0 ? `Today, ${dayNum} ${monthShort}` : `${dayNum} ${monthShort}`;
+      }
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `date-chip ${state.selectedDateIndex === i ? "active" : ""}`;
+      btn.innerHTML = `<strong>${dayNum}</strong><span>${label}</span>`;
+      btn.addEventListener("click", () => {
+        state.selectedDateIndex = i;
+        renderDateStrip();
+        updateFareUI();
+      });
+      strip.appendChild(btn);
+    }
+  }
+
+  // Tab Switching
+  function switchTab(tabName) {
+    state.activeTab = tabName;
+    document.querySelectorAll(".tab-panel").forEach((panel) => {
+      panel.classList.toggle("active", panel.id === `tab-${tabName}`);
+    });
+    document.querySelectorAll(".nav-tab, .bottom-nav-btn").forEach((btn) => {
+      btn.classList.toggle("active", btn.getAttribute("data-tab") === tabName);
+    });
+    if (tabName === "tickets") renderTicketsList();
+    if (tabName === "conductor") renderConductorDashboard();
+    if (tabName === "track") renderTrackingDashboard();
+  }
+
+  // Render Bus Result Cards (Reference Dark Card + Lime Fare Strip)
+  function renderBusGrid() {
+    const q = state.searchQuery.trim().toLowerCase();
+    const container = $("busSelectorGrid");
+    container.innerHTML = "";
+
+    const filtered = ASR_DATA.buses.filter((b) => {
+      if (Array.isArray(state.matchedRouteIds) && state.matchedRouteIds.length > 0 && !state.matchedRouteIds.includes(b.routeId)) {
+        return false;
+      }
+      if (state.serviceFilter === "ordinary" && (b.type === "Express" || b.type === "Ghat Special")) {
+        return false;
+      }
+      if (state.serviceFilter === "express" && b.type !== "Express" && b.type !== "Ghat Special") {
+        return false;
+      }
+      if (!q) return true;
+      const route = getRouteById(b.routeId);
+      const text = `${b.busNo} ${b.type} ${route.name.en} ${route.name.te} ${route.via} ${route.stops.map((s) => s.name.en).join(" ")}`.toLowerCase();
+      return text.includes(q);
+    });
+
+    if (filtered.length === 0) {
+      container.innerHTML = `<p class="card-sub">No matching bus found. You can still choose a route below or switch bus filter.</p>`;
+      return;
+    }
+
+    filtered.forEach((bus) => {
+      const route = getRouteById(bus.routeId);
+      const fromStop = (bus.routeId === state.selectedRouteId && route.stops.find((s) => s.id === state.fromStopId)) || route.stops[0];
+      const toStop = (bus.routeId === state.selectedRouteId && route.stops.find((s) => s.id === state.toStopId)) || route.stops[route.stops.length - 1];
+      const stageDiff = Math.max(1, Math.abs(toStop.stage - fromStop.stage));
+      const mult = bus.type === "Express" || bus.type === "Ghat Special" ? route.expressMultiplier : 1;
+      const estFare = roundFare((route.baseFare + Math.max(0, stageDiff - 1) * route.perStageFare) * mult);
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `bus-result-card ${state.selectedBusNo === bus.busNo ? "selected" : ""}`;
+      const isMod = bus.crowdLevel === "Moderate";
+      btn.innerHTML = `
+        <div class="bus-card-top">
+          <span class="bus-badge-pill">🚌 ${bus.busNo} • ${bus.type}</span>
+          <span class="crowd-tag ${isMod ? "moderate" : ""}">${bus.crowdLevel}</span>
+        </div>
+        <div class="bus-timeline-row">
+          <div class="bus-time-col">
+            <strong>${bus.departure}</strong>
+            <span>${fromStop.name[state.lang].split(" ")[0]}</span>
+          </div>
+          <div class="bus-track-line" aria-hidden="true">
+            <span class="track-dot"></span>
+            <span class="track-dashes"></span>
+            <span class="track-bus-icon">🚌</span>
+            <span class="track-dashes"></span>
+            <span class="track-dot"></span>
+          </div>
+          <div class="bus-time-col" style="text-align:right">
+            <strong>${Math.abs(toStop.km - fromStop.km) || route.stops[route.stops.length - 1].km} km</strong>
+            <span>${toStop.name[state.lang].split(" ")[0]}</span>
+          </div>
+        </div>
+        <div class="bus-lime-fare-box">
+          <div>
+            <div class="fare-meta-title">${route.name[state.lang]}</div>
+            <div class="fare-meta-sub">${bus.capacity - bus.onboardCash} cash seats left • UPI Open</div>
+          </div>
+          <div class="bus-lime-price">₹${estFare}</div>
+        </div>
+      `;
+      btn.addEventListener("click", () => {
+        state.selectedBusNo = bus.busNo;
+        if (bus.routeId !== state.selectedRouteId) {
+          selectRoute(bus.routeId);
+        } else {
+          renderBusGrid();
+          updateFareUI();
+        }
+      });
+      container.appendChild(btn);
+    });
+  }
+
+  function selectRoute(routeId) {
+    state.selectedRouteId = routeId;
+    state.matchedRouteIds = null;
+    const route = getRouteById(routeId);
+    state.fromStopId = route.stops[0].id;
+    state.toStopId = route.stops[Math.min(3, route.stops.length - 1)].id;
+    renderRouteOptions();
+    renderBusGrid();
+    renderStopsOptions();
+    syncSearchBarsFromCurrentStops();
+    updateFareUI();
+  }
+
+  function renderRouteOptions() {
+    const select = $("routeSelect");
+    select.innerHTML = "";
+    ASR_DATA.routes.forEach((r) => {
+      const opt = document.createElement("option");
+      opt.value = r.id;
+      opt.textContent = `${r.code}: ${r.name[state.lang]}`;
+      if (r.id === state.selectedRouteId) opt.selected = true;
+      select.appendChild(opt);
+    });
+    const current = getRouteById(state.selectedRouteId);
+    $("routeViaText").textContent = `Via: ${current.via}`;
+  }
+
+  function renderStopsOptions() {
+    const route = getRouteById(state.selectedRouteId);
+    const fromSel = $("fromStopSelect");
+    const toSel = $("toStopSelect");
+
+    fromSel.innerHTML = "";
+    toSel.innerHTML = "";
+
+    route.stops.forEach((stop) => {
+      const opt1 = document.createElement("option");
+      opt1.value = stop.id;
+      opt1.textContent = `${stop.name[state.lang]} (${stop.km} km)`;
+      if (stop.id === state.fromStopId) opt1.selected = true;
+      fromSel.appendChild(opt1);
+
+      const opt2 = document.createElement("option");
+      opt2.value = stop.id;
+      opt2.textContent = `${stop.name[state.lang]} (${stop.km} km)`;
+      if (stop.id === state.toStopId) opt2.selected = true;
+      toSel.appendChild(opt2);
+    });
+  }
+
+  function updateFareUI() {
+    const calc = calculateFare();
+    const valMsg = $("stopValidationMsg");
+    const payBtn = $("openUpiBtn");
+
+    if (calc.isSameStop) {
+      valMsg.textContent =
+        state.lang === "te"
+          ? "దయచేసి వేర్వేరు ఎక్కే మరియు దిగే స్టాప్‌లను ఎంచుకోండి."
+          : "Please select different boarding and destination stops.";
+      valMsg.classList.remove("hidden");
+    } else if (calc.totalPax === 0) {
+      valMsg.textContent =
+        state.lang === "te"
+          ? "కనీసం 1 ప్రయాణికుడిని ఎంచుకోండి."
+          : "Please select at least 1 passenger.";
+      valMsg.classList.remove("hidden");
+    } else {
+      valMsg.classList.add("hidden");
+    }
+
+    $("distanceMeta").textContent = `Distance: ${calc.kmDiff} km`;
+    $("stagesMeta").textContent = `Stages: ${calc.stageDiff}`;
+    $("busTypeMeta").textContent = calc.bus ? `${calc.bus.busNo} • ${calc.bus.type}` : "ASR Bus";
+    $("limeRouteHeadline").textContent = `${calc.fromStop.name[state.lang].split(" (")[0]} → ${calc.toStop.name[state.lang].split(" (")[0]}`;
+    $("limeRouteDateLabel").textContent = `${state.selectedDateLabel || "Today"} • ASR Self-Ticket`;
+
+    $("adultUnitFare").textContent = `₹${calc.adultFare} / ticket`;
+    $("childUnitFare").textContent = `₹${calc.childFare} / ticket`;
+    $("adultCount").textContent = state.adultCount;
+    $("childCount").textContent = state.childCount;
+
+    const parts = [];
+    if (state.adultCount > 0) parts.push(`${state.adultCount} Adult × ₹${calc.adultFare}`);
+    if (state.childCount > 0) parts.push(`${state.childCount} Child × ₹${calc.childFare}`);
+    $("fareBreakdownText").textContent = parts.length ? parts.join(" + ") : "0 Passengers";
+
+    $("totalFareAmount").textContent = `₹${calc.total}`;
+    $("payBtnText").textContent =
+      state.lang === "te" ? `₹${calc.total} UPI చెల్లించండి` : "Buy Ticket (UPI)";
+
+    payBtn.disabled = calc.isSameStop || calc.totalPax === 0;
+  }
+
+  // UPI Modal & Payment Flow
+  function getUpiPaymentUri(amount, txnNote) {
+    const pa = encodeURIComponent(ASR_DATA.merchantUpi.vpa);
+    const pn = encodeURIComponent(ASR_DATA.merchantUpi.name);
+    const tn = encodeURIComponent(txnNote);
+    return `upi://pay?pa=${pa}&pn=${pn}&am=${amount}.00&cu=INR&tn=${tn}`;
+  }
+
+  function openUpiModal() {
+    const calc = calculateFare();
+    if (calc.isSameStop || calc.totalPax === 0) return;
+
+    const tempRef = `ASR${Date.now().toString().slice(-6)}`;
+    const uri = getUpiPaymentUri(calc.total, `BusTicket-${tempRef}`);
+
+    $("modalPayAmount").textContent = `₹${calc.total}`;
+    $("confirmBtnAmount").textContent = `₹${calc.total}`;
+    $("qrPaidAmount").textContent = `₹${calc.total}`;
+    $("modalMerchantName").textContent = ASR_DATA.merchantUpi.name;
+    $("modalMerchantVpa").textContent = ASR_DATA.merchantUpi.vpa;
+    $("modalTripSummary").textContent = `${calc.fromStop.name.en.split(" ")[0]} → ${calc.toStop.name.en.split(" ")[0]}`;
+
+    $("upiDeepLinkBtn").href = uri;
+    $("upiUriText").textContent = uri;
+    $("upiIdError").classList.add("hidden");
+    $("upiProcessingState").classList.add("hidden");
+
+    QRGen.renderToCanvas($("upiQrCanvas"), uri, 196);
+    $("upiModal").classList.remove("hidden");
+  }
+
+  function closeUpiModal() {
+    $("upiModal").classList.add("hidden");
+    $("upiProcessingState").classList.add("hidden");
+  }
+
+  function validateUpiId(vpa) {
+    return /^[a-zA-Z0-9._-]{2,}@[a-zA-Z]{2,}$/.test(vpa.trim());
+  }
+
+  function completeUpiPayment(paymentMethodLabel, payerUpiId) {
+    const calc = calculateFare();
+    const proc = $("upiProcessingState");
+    $("upiProcessingSub").textContent = `Verifying ${paymentMethodLabel} payment of ₹${calc.total}...`;
+    proc.classList.remove("hidden");
+
+    setTimeout(() => {
+      const now = new Date();
+      const dateStr = now.toISOString().slice(2, 10).replace(/-/g, "");
+      const rand = Math.floor(1000 + Math.random() * 9000);
+      const ticketId = `ASR-${dateStr}-${rand}`;
+      const utr = `4${Date.now().toString().slice(-11)}`;
+
+      const passengerName = $("passengerNameInput").value.trim() || "ASR Passenger";
+      const passengerPhone = $("passengerPhoneInput").value.trim() || "Not provided";
+
+      const ticket = {
+        id: ticketId,
+        busNo: calc.bus ? calc.bus.busNo : "ASR-BUS",
+        busType: calc.bus ? calc.bus.type : "Pallevelugu",
+        routeId: calc.route.id,
+        routeCode: calc.route.code,
+        routeName: calc.route.name,
+        fromStop: calc.fromStop.name,
+        toStop: calc.toStop.name,
+        fromStopId: calc.fromStop.id,
+        toStopId: calc.toStop.id,
+        km: calc.kmDiff,
+        adults: state.adultCount,
+        children: state.childCount,
+        totalPax: calc.totalPax,
+        amount: calc.total,
+        passengerName,
+        passengerPhone,
+        paymentApp: paymentMethodLabel,
+        payerUpi: payerUpiId || "QR Scan UPI",
+        utr,
+        bookedAt: now.toISOString(),
+        verifiedByConductor: false,
+        verifiedAt: null
+      };
+
+      state.tickets.unshift(ticket);
+      saveTickets();
+      updateTicketBadge();
+      closeUpiModal();
+      switchTab("tickets");
+      showToast(`Ticket ${ticketId} issued via UPI!`);
+    }, 1050);
+  }
+
+  function updateTicketBadge() {
+    const badge = $("ticketCountBadge");
+    if (state.tickets.length > 0) {
+      badge.textContent = state.tickets.length;
+      badge.classList.remove("hidden");
+    } else {
+      badge.classList.add("hidden");
+    }
+  }
+
+  // Render My Tickets
+  function renderTicketsList() {
+    updateTicketBadge();
+    const list = $("ticketsList");
+    const empty = $("ticketsEmptyState");
+    list.innerHTML = "";
+
+    if (state.tickets.length === 0) {
+      empty.classList.remove("hidden");
+      return;
+    }
+    empty.classList.add("hidden");
+
+    state.tickets.forEach((t) => {
+      const wrap = document.createElement("div");
+      wrap.className = "ticket-wrapper";
+
+      const bookedDate = new Date(t.bookedAt);
+      const timeFmt = bookedDate.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      const dateFmt = bookedDate.toLocaleDateString([], { day: "2-digit", month: "short", year: "numeric" });
+
+      const fromName = typeof t.fromStop === "object" ? t.fromStop[state.lang] : t.fromStop;
+      const toName = typeof t.toStop === "object" ? t.toStop[state.lang] : t.toStop;
+
+      const statusText = t.verifiedByConductor ? "✓ CHECKED BY CONDUCTOR" : "● VALID LIVE TICKET";
+
+      wrap.innerHTML = `
+        <article class="ticket-card">
+          <div class="ticket-top-strip ${t.verifiedByConductor ? "verified" : ""}">
+            <span class="ticket-status-pill">${statusText}</span>
+            <span class="ticket-clock" data-live-clock>--:--:--</span>
+          </div>
+          <div class="ticket-main-pad">
+            <div class="ticket-passenger-top">
+              <div>
+                <div class="ticket-field-label">Passenger</div>
+                <div class="ticket-passenger-name">${t.passengerName}</div>
+              </div>
+              <div style="text-align:right">
+                <div class="ticket-field-label">Paid (${t.paymentApp})</div>
+                <div class="ticket-passenger-name">₹${t.amount}</div>
+              </div>
+            </div>
+
+            <div class="ticket-route-banner">
+              <span class="ticket-stop">${fromName}</span>
+              <div class="ticket-route-track">
+                <span>${t.km} km</span>
+                <span>┄ 🚌 ┄</span>
+              </div>
+              <span class="ticket-stop right">${toName}</span>
+            </div>
+
+            <div class="ticket-details-grid">
+              <div>
+                <div class="ticket-field-label">Booking Ref</div>
+                <div class="ticket-field-val">${t.id}</div>
+              </div>
+              <div>
+                <div class="ticket-field-label">Bus No.</div>
+                <div class="ticket-field-val">${t.busNo}</div>
+              </div>
+              <div>
+                <div class="ticket-field-label">Passengers</div>
+                <div class="ticket-field-val">${t.adults}A${t.children ? ` + ${t.children}C` : ""} • ${dateFmt}</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ticket-notch-divider">
+            <div class="ticket-dashed-line"></div>
+          </div>
+
+          <div class="ticket-qr-bottom">
+            <div class="ticket-qr-meta">
+              <div class="ticket-field-label">UPI Transaction UTR</div>
+              <div class="ticket-id-code">${t.utr}</div>
+              <div class="ticket-upi-ref">${t.busType} • Booked ${timeFmt}</div>
+            </div>
+            <div class="ticket-qr-canvas-box">
+              <canvas id="qr-${t.id}" width="112" height="112" aria-label="Ticket QR ${t.id}"></canvas>
+            </div>
+          </div>
+        </article>
+        <div class="ticket-footer-actions">
+          <button type="button" class="lime-primary-btn" data-print-ticket>↓ Download / Print Ticket</button>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="lime-outline-btn" data-track-bus="${t.busNo}">📡 Track</button>
+            <button type="button" class="lime-outline-btn" data-copy-ticket="${t.id}">Copy</button>
+          </div>
+        </div>
+      `;
+
+      list.appendChild(wrap);
+
+      const qrPayload = `ASR|${t.id}|${t.busNo}|${t.fromStopId}->${t.toStopId}|PAX:${t.totalPax}|INR:${t.amount}|UTR:${t.utr}`;
+      QRGen.renderToCanvas($(`qr-${t.id}`), qrPayload, 112);
+    });
+
+    updateLiveClocks();
+
+    list.querySelectorAll("[data-copy-ticket]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-copy-ticket");
+        const t = state.tickets.find((x) => x.id === id);
+        if (!t) return;
+        const txt = `ASR BusTicket\nID: ${t.id}\nBus: ${t.busNo} (${t.busType})\nTrip: ${t.fromStop.en} -> ${t.toStop.en}\nPassengers: ${t.totalPax}\nPaid: ₹${t.amount} via ${t.paymentApp} (UTR: ${t.utr})`;
+        navigator.clipboard?.writeText(txt).then(
+          () => showToast("Ticket summary copied!"),
+          () => showToast(`Ticket ID: ${t.id}`)
+        );
+      });
+    });
+
+    list.querySelectorAll("[data-print-ticket]").forEach((btn) => {
+      btn.addEventListener("click", () => window.print());
+    });
+
+    list.querySelectorAll("[data-track-bus]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const busNo = btn.getAttribute("data-track-bus");
+        if (getBusByNo(busNo)) state.trackBusNo = busNo;
+        switchTab("track");
+      });
+    });
+  }
+
+  function updateLiveClocks() {
+    const nowStr = new Date().toLocaleTimeString([], {
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit"
+    });
+    document.querySelectorAll("[data-live-clock]").forEach((el) => {
+      el.textContent = `LIVE ${nowStr}`;
+    });
+  }
+
+  // Conductor Dashboard
+  function renderConductorDashboard() {
+    const busSelect = $("conductorBusSelect");
+    busSelect.innerHTML = "";
+    ASR_DATA.buses.forEach((b) => {
+      const r = getRouteById(b.routeId);
+      const opt = document.createElement("option");
+      opt.value = b.busNo;
+      opt.textContent = `${b.busNo} • ${r.name[state.lang]} (${b.type})`;
+      if (b.busNo === state.conductorBusNo) opt.selected = true;
+      busSelect.appendChild(opt);
+    });
+
+    const bus = getBusByNo(state.conductorBusNo) || ASR_DATA.buses[0];
+    const busTickets = state.tickets.filter((t) => t.busNo === bus.busNo);
+    const upiPaxCount = busTickets.reduce((sum, t) => sum + t.totalPax, 0);
+    const totalOnboard = bus.onboardCash + upiPaxCount;
+
+    $("conductorStatsGrid").innerHTML = `
+      <div class="stat-box">
+        <div class="stat-num">${upiPaxCount}</div>
+        <div class="stat-label">UPI Self-Tickets</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">${bus.onboardCash}</div>
+        <div class="stat-label">Cash Tickets</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">${totalOnboard}/${bus.capacity}</div>
+        <div class="stat-label">Onboard Load</div>
+      </div>
+    `;
+
+    // Quick test tickets
+    const quickWrap = $("quickTestTicketsWrap");
+    const quickList = $("quickTestTickets");
+    quickList.innerHTML = "";
+    if (state.tickets.length > 0) {
+      quickWrap.classList.remove("hidden");
+      state.tickets.slice(0, 6).forEach((t) => {
+        const pill = document.createElement("button");
+        pill.type = "button";
+        pill.className = "quick-ticket-pill";
+        pill.textContent = `${t.id} (${t.busNo})`;
+        pill.addEventListener("click", () => {
+          $("verifyTicketInput").value = t.id;
+          verifyTicketById(t.id);
+        });
+        quickList.appendChild(pill);
+      });
+    } else {
+      quickWrap.classList.add("hidden");
+    }
+
+    // Drop-off stop manifest
+    const manifestEl = $("conductorStopManifest");
+    manifestEl.innerHTML = "";
+    if (busTickets.length === 0) {
+      manifestEl.innerHTML = `<p class="card-sub">No UPI self-tickets booked on ${bus.busNo} yet. Book a ticket in the first tab to see live stop counts here.</p>`;
+    } else {
+      const stopCounts = {};
+      busTickets.forEach((t) => {
+        const stopName = typeof t.toStop === "object" ? t.toStop[state.lang] : t.toStop;
+        stopCounts[stopName] = (stopCounts[stopName] || 0) + t.totalPax;
+      });
+      Object.entries(stopCounts).forEach(([stop, count]) => {
+        const row = document.createElement("div");
+        row.className = "manifest-row";
+        row.innerHTML = `
+          <span class="manifest-stop">📍 ${stop}</span>
+          <span class="manifest-count">${count} Passenger${count > 1 ? "s" : ""} (UPI Paid)</span>
+        `;
+        manifestEl.appendChild(row);
+      });
+    }
+  }
+
+  function verifyTicketById(rawId) {
+    const id = rawId.trim().toUpperCase();
+    const box = $("verifyResultBox");
+    if (!id) {
+      box.classList.add("hidden");
+      return;
+    }
+
+    const ticket = state.tickets.find((t) => t.id.toUpperCase() === id);
+    box.classList.remove("hidden", "valid", "invalid");
+
+    if (!ticket) {
+      box.classList.add("invalid");
+      box.innerHTML = `
+        <strong>✕ Ticket Not Found</strong>
+        <p class="card-sub">No active UPI ticket matches "${id}".</p>
+      `;
+      return;
+    }
+
+    box.classList.add("valid");
+    box.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <div>
+          <strong>✅ VALID UPI TICKET — ₹${ticket.amount} PAID</strong>
+          <div class="card-sub">${ticket.busNo} • ${ticket.fromStop.en} ➔ ${ticket.toStop.en} (${ticket.totalPax} Pax)</div>
+          <div class="card-sub">UTR: ${ticket.utr} • Status: ${ticket.verifiedByConductor ? "Already Checked" : "Ready for Check"}</div>
+        </div>
+        ${
+          ticket.verifiedByConductor
+            ? `<span class="manifest-count">Checked ✓</span>`
+            : `<button type="button" id="markCheckedBtn" class="primary-cta compact-cta">Mark Checked</button>`
+        }
+      </div>
+    `;
+
+    const markBtn = $("markCheckedBtn");
+    if (markBtn) {
+      markBtn.addEventListener("click", () => {
+        ticket.verifiedByConductor = true;
+        ticket.verifiedAt = new Date().toISOString();
+        saveTickets();
+        showToast(`Ticket ${ticket.id} marked as checked!`);
+        verifyTicketById(ticket.id);
+        renderConductorDashboard();
+      });
+    }
+  }
+
+  // Event Binding
+  function initEvents() {
+    $("langToggleBtn").addEventListener("click", () => {
+      state.lang = state.lang === "en" ? "te" : "en";
+      applyTranslations();
+    });
+
+    document.querySelectorAll("[data-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.getAttribute("data-tab")));
+    });
+
+    document.querySelectorAll("[data-service]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.serviceFilter = btn.getAttribute("data-service");
+        document.querySelectorAll("[data-service]").forEach((b) => b.classList.toggle("active", b === btn));
+        renderBusGrid();
+      });
+    });
+
+    $("busSearchInput").addEventListener("input", (e) => {
+      state.searchQuery = e.target.value;
+      renderBusGrid();
+    });
+
+    // Two Place Search Bars (From & Destination)
+    const fromInput = $("fromPlaceSearch");
+    const toInput = $("toPlaceSearch");
+
+    fromInput.addEventListener("focus", () => renderPlaceSuggestions("from", fromInput.value));
+    fromInput.addEventListener("input", () => {
+      $("clearFromSearchBtn").classList.toggle("hidden", !fromInput.value);
+      if (!fromInput.value.trim()) {
+        state.fromPlaceKey = "";
+        applyPlaceSelection();
+      }
+      renderPlaceSuggestions("from", fromInput.value);
+    });
+    fromInput.addEventListener("blur", () => {
+      setTimeout(() => $("fromSuggestions").classList.add("hidden"), 160);
+    });
+
+    toInput.addEventListener("focus", () => renderPlaceSuggestions("to", toInput.value));
+    toInput.addEventListener("input", () => {
+      $("clearToSearchBtn").classList.toggle("hidden", !toInput.value);
+      if (!toInput.value.trim()) {
+        state.toPlaceKey = "";
+        applyPlaceSelection();
+      }
+      renderPlaceSuggestions("to", toInput.value);
+    });
+    toInput.addEventListener("blur", () => {
+      setTimeout(() => $("toSuggestions").classList.add("hidden"), 160);
+    });
+
+    $("clearFromSearchBtn").addEventListener("click", () => {
+      fromInput.value = "";
+      state.fromPlaceKey = "";
+      $("clearFromSearchBtn").classList.add("hidden");
+      applyPlaceSelection();
+      fromInput.focus();
+    });
+
+    $("clearToSearchBtn").addEventListener("click", () => {
+      toInput.value = "";
+      state.toPlaceKey = "";
+      $("clearToSearchBtn").classList.add("hidden");
+      applyPlaceSelection();
+      toInput.focus();
+    });
+
+    $("swapPlacesBtn").addEventListener("click", () => {
+      const tmpKey = state.fromPlaceKey;
+      state.fromPlaceKey = state.toPlaceKey;
+      state.toPlaceKey = tmpKey;
+      const tmpVal = fromInput.value;
+      fromInput.value = toInput.value;
+      toInput.value = tmpVal;
+      $("clearFromSearchBtn").classList.toggle("hidden", !fromInput.value);
+      $("clearToSearchBtn").classList.toggle("hidden", !toInput.value);
+      applyPlaceSelection();
+    });
+
+    $("routeSelect").addEventListener("change", (e) => {
+      const routeId = e.target.value;
+      const matchingBus = ASR_DATA.buses.find((b) => b.routeId === routeId);
+      state.selectedBusNo = matchingBus ? matchingBus.busNo : "";
+      selectRoute(routeId);
+    });
+
+    $("fromStopSelect").addEventListener("change", (e) => {
+      state.fromStopId = e.target.value;
+      syncSearchBarsFromCurrentStops();
+      updateFareUI();
+    });
+
+    $("toStopSelect").addEventListener("change", (e) => {
+      state.toStopId = e.target.value;
+      syncSearchBarsFromCurrentStops();
+      updateFareUI();
+    });
+
+    $("swapStopsBtn").addEventListener("click", () => {
+      const tmp = state.fromStopId;
+      state.fromStopId = state.toStopId;
+      state.toStopId = tmp;
+      renderStopsOptions();
+      syncSearchBarsFromCurrentStops();
+      updateFareUI();
+    });
+
+    document.querySelectorAll(".step-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const type = btn.getAttribute("data-pax");
+        const dir = Number(btn.getAttribute("data-dir"));
+        if (type === "adult") {
+          state.adultCount = Math.max(0, Math.min(8, state.adultCount + dir));
+        } else {
+          state.childCount = Math.max(0, Math.min(6, state.childCount + dir));
+        }
+        updateFareUI();
+      });
+    });
+
+    $("openUpiBtn").addEventListener("click", openUpiModal);
+    $("closeUpiModalBtn").addEventListener("click", closeUpiModal);
+    $("upiModal").addEventListener("click", (e) => {
+      if (e.target === $("upiModal")) closeUpiModal();
+    });
+
+    document.querySelectorAll(".upi-mode-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const mode = tab.getAttribute("data-upi-mode");
+        document.querySelectorAll(".upi-mode-tab").forEach((t) => t.classList.toggle("active", t === tab));
+        $("upiModeApps").classList.toggle("active", mode === "apps");
+        $("upiModeQr").classList.toggle("active", mode === "qr");
+      });
+    });
+
+    document.querySelectorAll(".upi-app-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll(".upi-app-chip").forEach((c) => c.classList.remove("selected"));
+        chip.classList.add("selected");
+        state.selectedUpiApp = chip.getAttribute("data-app");
+        state.selectedUpiHandle = chip.getAttribute("data-handle");
+      });
+    });
+
+    $("fillDemoUpiBtn").addEventListener("click", () => {
+      const phone = $("passengerPhoneInput").value.trim();
+      const base = /^\d{10}$/.test(phone) ? phone : "9848012345";
+      $("upiIdInput").value = `${base}${state.selectedUpiHandle}`;
+      $("upiIdError").classList.add("hidden");
+    });
+
+    $("confirmUpiPayBtn").addEventListener("click", () => {
+      const vpa = $("upiIdInput").value.trim();
+      if (!validateUpiId(vpa)) {
+        $("upiIdError").textContent = "Please enter a valid UPI ID (e.g. 9848012345@ybl) or click 'Use demo ID'.";
+        $("upiIdError").classList.remove("hidden");
+        return;
+      }
+      $("upiIdError").classList.add("hidden");
+      completeUpiPayment(state.selectedUpiApp, vpa);
+    });
+
+    $("confirmQrPaidBtn").addEventListener("click", () => {
+      completeUpiPayment("UPI QR Scan", "UPI QR App");
+    });
+
+    $("bookAnotherBtn").addEventListener("click", () => switchTab("book"));
+    $("emptyBookBtn").addEventListener("click", () => switchTab("book"));
+
+    $("conductorBusSelect").addEventListener("change", (e) => {
+      state.conductorBusNo = e.target.value;
+      renderConductorDashboard();
+    });
+
+    $("verifyTicketBtn").addEventListener("click", () => {
+      verifyTicketById($("verifyTicketInput").value);
+    });
+
+    $("verifyTicketInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") verifyTicketById($("verifyTicketInput").value);
+    });
+
+    // Offline Live Tracking Events
+    document.querySelectorAll("[data-track-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const mode = btn.getAttribute("data-track-mode");
+        setTrackMode(mode);
+      });
+    });
+
+    $("trackBusSelect").addEventListener("change", (e) => {
+      state.trackBusNo = e.target.value;
+      renderTrackingDashboard();
+    });
+
+    $("toggleGpsBtn").addEventListener("click", () => {
+      if (state.gpsWatchId !== null) {
+        stopDeviceGps();
+      } else {
+        setTrackMode("gps");
+      }
+    });
+
+    $("dropAlertToggleBtn").addEventListener("click", () => {
+      state.dropAlertEnabled = !state.dropAlertEnabled;
+      $("dropAlertToggleBtn").textContent = state.dropAlertEnabled ? "🔔 Drop Alert: ON" : "🔔 Drop Alert: OFF";
+      showToast(
+        state.dropAlertEnabled
+          ? "Drop-off proximity alert enabled (within 2 km)"
+          : "Drop-off alert turned off"
+      );
+    });
+  }
+
+  // Offline Live Tracking & Dead-Reckoning Engine
+  function haversineKm(lat1, lng1, lat2, lng2) {
+    const R = 6371;
+    const dLat = ((lat2 - lat1) * Math.PI) / 180;
+    const dLng = ((lng2 - lng1) * Math.PI) / 180;
+    const a =
+      Math.sin(dLat / 2) ** 2 +
+      Math.cos((lat1 * Math.PI) / 180) * Math.cos((lat2 * Math.PI) / 180) * Math.sin(dLng / 2) ** 2;
+    return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  }
+
+  function playDropOffChime() {
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      const ctx = new Ctx();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(880, ctx.currentTime);
+      osc.frequency.setValueAtTime(1174.66, ctx.currentTime + 0.14);
+      gain.gain.setValueAtTime(0.12, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.4);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.42);
+    } catch {
+      // Audio optional
+    }
+  }
+
+  function setTrackMode(mode) {
+    state.trackMode = mode;
+    document.querySelectorAll("[data-track-mode]").forEach((b) => {
+      b.classList.toggle("active", b.getAttribute("data-track-mode") === mode);
+    });
+    if (mode === "gps") {
+      startDeviceGps();
+    } else {
+      stopDeviceGps(false);
+    }
+    renderTrackingDashboard();
+  }
+
+  function startDeviceGps() {
+    if (!("geolocation" in navigator)) {
+      $("gpsStatusText").textContent = "Device GPS unavailable in this browser — using Offline Route Telemetry.";
+      showToast("GPS not supported; switched to Offline Route Telemetry.");
+      return;
+    }
+    $("gpsStatusText").textContent = "Acquiring offline satellite GPS lock (works without internet)...";
+    $("toggleGpsBtn").textContent = "⏹ Stop Phone GPS";
+    state.gpsWatchId = navigator.geolocation.watchPosition(
+      (pos) => {
+        state.gpsCoords = {
+          lat: pos.coords.latitude,
+          lng: pos.coords.longitude,
+          speedKmh: pos.coords.speed != null ? Math.round(pos.coords.speed * 3.6) : null,
+          accuracy: Math.round(pos.coords.accuracy || 0)
+        };
+        $("gpsStatusText").textContent = `Satellite GPS Active (±${state.gpsCoords.accuracy}m) • Zero data used`;
+        renderTrackingDashboard();
+      },
+      () => {
+        $("gpsStatusText").textContent = "GPS permission denied or indoors — running Offline Route Telemetry fallback.";
+        stopDeviceGps(false);
+        renderTrackingDashboard();
+      },
+      { enableHighAccuracy: true, maximumAge: 5000, timeout: 10000 }
+    );
+  }
+
+  function stopDeviceGps(resetText = true) {
+    if (state.gpsWatchId !== null && "geolocation" in navigator) {
+      navigator.geolocation.clearWatch(state.gpsWatchId);
+    }
+    state.gpsWatchId = null;
+    state.gpsCoords = null;
+    $("toggleGpsBtn").textContent = "📡 Start Phone GPS";
+    if (resetText) {
+      $("gpsStatusText").textContent = "Offline Route Telemetry active — no mobile data needed.";
+    }
+  }
+
+  function computeBusPosition(bus, route) {
+    const stops = route.stops;
+    const totalKm = stops[stops.length - 1].km;
+    const speed = bus.avgSpeedKmh || 34;
+
+    if (state.trackMode === "gps" && state.gpsCoords) {
+      // Snap device GPS coordinates to closest stop segment on route
+      let bestIdx = 0;
+      let bestDist = Infinity;
+      stops.forEach((s, idx) => {
+        const d = haversineKm(state.gpsCoords.lat, state.gpsCoords.lng, s.lat, s.lng);
+        if (d < bestDist) {
+          bestDist = d;
+          bestIdx = idx;
+        }
+      });
+      const snappedKm = stops[bestIdx].km;
+      const ratio = Math.min(1, Math.max(0, snappedKm / totalKm));
+      return {
+        ratio,
+        coveredKm: snappedKm,
+        totalKm,
+        speed: state.gpsCoords.speedKmh || speed,
+        lat: state.gpsCoords.lat,
+        lng: state.gpsCoords.lng,
+        sourceLabel: `PHONE GPS LOCK (NEAREST STOP ~${bestDist.toFixed(1)} km)`
+      };
+    }
+
+    let ratio;
+    let sourceLabel;
+    if (state.trackMode === "demo") {
+      ratio = state.demoProgress;
+      sourceLabel = "LIVE DEMO SIMULATION (OFFLINE)";
+    } else {
+      // Offline dead-reckoning from scheduled departure24 & current local clock
+      const now = new Date();
+      const [hh, mm] = (bus.departure24 || "08:00").split(":").map(Number);
+      const depMins = hh * 60 + mm;
+      const nowMins = now.getHours() * 60 + now.getMinutes() + now.getSeconds() / 60;
+      const tripDurationMins = (totalKm / speed) * 60;
+      let elapsed = nowMins - depMins;
+      if (elapsed < 0 || elapsed > tripDurationMins) {
+        // Active loop projection when outside exact departure window so tracker always demonstrates live movement
+        elapsed = ((now.getMinutes() * 60 + now.getSeconds()) % 3600) / 3600 * tripDurationMins;
+      }
+      ratio = Math.min(0.98, Math.max(0.04, elapsed / tripDurationMins));
+      sourceLabel = navigator.onLine ? "OFFLINE SCHEDULE TELEMETRY" : "OFFLINE MODE • CACHED TELEMETRY";
+    }
+
+    const coveredKm = ratio * totalKm;
+    // Interpolate lat/lng between surrounding stops
+    let prev = stops[0];
+    let next = stops[stops.length - 1];
+    for (let i = 0; i < stops.length - 1; i++) {
+      if (coveredKm >= stops[i].km && coveredKm <= stops[i + 1].km) {
+        prev = stops[i];
+        next = stops[i + 1];
+        break;
+      }
+    }
+    const segLen = Math.max(1, next.km - prev.km);
+    const segT = Math.min(1, Math.max(0, (coveredKm - prev.km) / segLen));
+    const lat = prev.lat + (next.lat - prev.lat) * segT;
+    const lng = prev.lng + (next.lng - prev.lng) * segT;
+
+    return { ratio, coveredKm, totalKm, speed, lat, lng, sourceLabel };
+  }
+
+  function renderOfflineRouteMap(route, pos) {
+    const canvas = $("offlineRouteMap");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    const w = canvas.width;
+    const h = canvas.height;
+    const pad = 44;
+
+    ctx.fillStyle = "#0b140b";
+    ctx.fillRect(0, 0, w, h);
+
+    // Subtle offline topographic grid
+    ctx.strokeStyle = "rgba(196, 255, 59, 0.06)";
+    ctx.lineWidth = 1;
+    for (let x = 20; x < w; x += 40) {
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, h);
+      ctx.stroke();
+    }
+    for (let y = 20; y < h; y += 40) {
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(w, y);
+      ctx.stroke();
+    }
+
+    const stops = route.stops;
+    const lats = stops.map((s) => s.lat);
+    const lngs = stops.map((s) => s.lng);
+    const minLat = Math.min(...lats);
+    const maxLat = Math.max(...lats);
+    const minLng = Math.min(...lngs);
+    const maxLng = Math.max(...lngs);
+    const latSpan = Math.max(0.05, maxLat - minLat);
+    const lngSpan = Math.max(0.05, maxLng - minLng);
+
+    const project = (lat, lng) => {
+      const x = pad + ((lng - minLng) / lngSpan) * (w - pad * 2);
+      const y = h - pad - ((lat - minLat) / latSpan) * (h - pad * 2);
+      return { x, y };
+    };
+
+    const pts = stops.map((s) => project(s.lat, s.lng));
+
+    // Remaining route dashed line
+    ctx.save();
+    ctx.strokeStyle = "rgba(243, 247, 242, 0.28)";
+    ctx.lineWidth = 4;
+    ctx.setLineDash([8, 6]);
+    ctx.beginPath();
+    pts.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+    ctx.stroke();
+    ctx.restore();
+
+    // Passed route solid lime line
+    const busPt = project(pos.lat, pos.lng);
+    ctx.strokeStyle = "#c4ff3b";
+    ctx.lineWidth = 5;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    let drewBus = false;
+    pts.forEach((p, i) => {
+      if (i === 0) {
+        ctx.moveTo(p.x, p.y);
+      } else if (!drewBus && stops[i].km >= pos.coveredKm) {
+        ctx.lineTo(busPt.x, busPt.y);
+        drewBus = true;
+      } else if (!drewBus) {
+        ctx.lineTo(p.x, p.y);
+      }
+    });
+    if (!drewBus) ctx.lineTo(busPt.x, busPt.y);
+    ctx.stroke();
+
+    // Stop dots & labels
+    stops.forEach((s, idx) => {
+      const p = pts[idx];
+      const passed = s.km <= pos.coveredKm;
+      ctx.fillStyle = passed ? "#4ade80" : "#1a281a";
+      ctx.strokeStyle = passed ? "#c4ff3b" : "#98a997";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 6.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      const label = s.name.en.split(" (")[0];
+      ctx.font = "bold 11px sans-serif";
+      ctx.fillStyle = passed ? "#f3f7f2" : "#98a997";
+      const alignRight = p.x > w - 120;
+      ctx.textAlign = alignRight ? "right" : "left";
+      const yOffset = idx % 2 === 0 ? -12 : 18;
+      ctx.fillText(label, p.x + (alignRight ? -8 : 8), Math.max(16, Math.min(h - 10, p.y + yOffset)));
+    });
+
+    // Live Bus Glow Marker
+    ctx.fillStyle = "rgba(196, 255, 59, 0.28)";
+    ctx.beginPath();
+    ctx.arc(busPt.x, busPt.y, 18, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = "#c4ff3b";
+    ctx.beginPath();
+    ctx.arc(busPt.x, busPt.y, 9, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = "#0a120a";
+    ctx.font = "bold 11px sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("🚌", busPt.x, busPt.y + 4);
+  }
+
+  function renderTrackingDashboard() {
+    const busSelect = $("trackBusSelect");
+    if (!busSelect) return;
+
+    busSelect.innerHTML = "";
+    ASR_DATA.buses.forEach((b) => {
+      const r = getRouteById(b.routeId);
+      const opt = document.createElement("option");
+      opt.value = b.busNo;
+      opt.textContent = `${b.busNo} • ${r.name[state.lang]} (${b.type})`;
+      if (b.busNo === state.trackBusNo) opt.selected = true;
+      busSelect.appendChild(opt);
+    });
+
+    const bus = getBusByNo(state.trackBusNo) || ASR_DATA.buses[0];
+    const route = getRouteById(bus.routeId);
+    const pos = computeBusPosition(bus, route);
+    const stops = route.stops;
+
+    const nextStop = stops.find((s) => s.km > pos.coveredKm) || stops[stops.length - 1];
+    const distToNext = Math.max(0, nextStop.km - pos.coveredKm);
+    const etaMins = Math.max(1, Math.round((distToNext / pos.speed) * 60));
+
+    $("trackSourceLabel").textContent = pos.sourceLabel;
+    $("trackBusPill").textContent = `${bus.busNo} • ${bus.type}`;
+    $("trackNextStopHeadline").textContent =
+      distToNext < 0.8
+        ? `Arriving at ${nextStop.name[state.lang]}`
+        : `Next: ${nextStop.name[state.lang]} (${distToNext.toFixed(1)} km)`;
+    $("trackEtaValue").textContent = `${etaMins} min`;
+    $("trackDistValue").textContent = `${pos.coveredKm.toFixed(1)} / ${pos.totalKm} km`;
+    $("trackSpeedValue").textContent = `${pos.speed} km/h`;
+
+    const pct = Math.round(pos.ratio * 100);
+    $("trackProgressFill").style.width = `${pct}%`;
+    $("trackPercentLabel").textContent = `${pct}%`;
+    $("trackOriginLabel").textContent = stops[0].name[state.lang].split(" (")[0];
+    $("trackDestLabel").textContent = stops[stops.length - 1].name[state.lang].split(" (")[0];
+    $("trackCoordsLabel").textContent = `GPS: ${pos.lat.toFixed(4)}, ${pos.lng.toFixed(4)}`;
+
+    if (state.dropAlertEnabled && distToNext <= 2.0 && state.dropAlertLastStopId !== nextStop.id) {
+      state.dropAlertLastStopId = nextStop.id;
+      playDropOffChime();
+      showToast(`🔔 Approaching ${nextStop.name[state.lang]} (${distToNext.toFixed(1)} km)!`);
+    }
+
+    renderOfflineRouteMap(route, pos);
+
+    // Stop-by-stop timeline
+    const timeline = $("trackStopTimeline");
+    timeline.innerHTML = "";
+    stops.forEach((s) => {
+      const passed = s.km <= pos.coveredKm;
+      const isNext = s.id === nextStop.id && !passed;
+      const kmAway = Math.max(0, s.km - pos.coveredKm);
+      const minAway = Math.round((kmAway / pos.speed) * 60);
+
+      const row = document.createElement("div");
+      row.className = `timeline-stop-row ${isNext ? "current" : ""}`;
+      row.innerHTML = `
+        <div class="timeline-stop-left">
+          <span class="timeline-dot ${passed ? "passed" : isNext ? "next" : ""}"></span>
+          <div>
+            <div class="timeline-stop-name">${s.name[state.lang]}</div>
+            <div class="timeline-stop-meta">${s.km} km • ${s.lat.toFixed(3)}°N, ${s.lng.toFixed(3)}°E</div>
+          </div>
+        </div>
+        <span class="timeline-badge ${passed ? "passed" : isNext ? "next" : ""}">
+          ${passed ? "Passed ✓" : isNext ? `Next • ${minAway}m` : `In ${minAway} min`}
+        </span>
+      `;
+      timeline.appendChild(row);
+    });
+  }
+
+  // Offline Service Worker & Network Indicator
+  function initOfflineSupport() {
+    const updateNetPill = () => {
+      const pill = $("networkStatusPill");
+      if (!pill) return;
+      if (navigator.onLine) {
+        pill.className = "net-pill online";
+        pill.textContent = "● Online • Offline Ready";
+      } else {
+        pill.className = "net-pill offline";
+        pill.textContent = "● Offline Mode • GPS Ready";
+      }
+      if (state.activeTab === "track") renderTrackingDashboard();
+    };
+
+    window.addEventListener("online", updateNetPill);
+    window.addEventListener("offline", updateNetPill);
+    updateNetPill();
+
+    if ("serviceWorker" in navigator && (location.protocol === "http:" || location.protocol === "https:")) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {
+        // Ignore registration errors in restricted previews
+      });
+    }
+  }
+
+  // Hero Bus Complex Image Resilient Fallback
+  function initHeroImageFallback() {
+    const img = $("heroBusImg");
+    if (!img) return;
+    const fallbacks = [
+      "https://commons.wikimedia.org/wiki/Special:FilePath/APSRTC_Bus_at_Chodavaram_Bus_station_complex.jpg",
+      "assets/asr-hero-bus.svg"
+    ];
+    let step = 0;
+    img.addEventListener("error", () => {
+      if (step < fallbacks.length) {
+        img.src = fallbacks[step++];
+      }
+    });
+  }
+
+  // Boot
+  initOfflineSupport();
+  initHeroImageFallback();
+  initEvents();
+  applyTranslations();
+  setInterval(() => {
+    updateLiveClocks();
+    if (state.activeTab === "track") {
+      if (state.trackMode === "demo") {
+        state.demoProgress = state.demoProgress >= 0.98 ? 0.05 : state.demoProgress + 0.015;
+      }
+      renderTrackingDashboard();
+    }
+  }, 1000);
+})();

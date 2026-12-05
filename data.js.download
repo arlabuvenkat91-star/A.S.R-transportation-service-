@@ -1,0 +1,223 @@
+/**
+ * ASR District (Alluri Sitharama Raju) Bus Routes, Buses, Schedules, and GPS Coordinates
+ * Frontend-first offline-ready dataset for crowded-bus mobile self-ticketing & live tracking.
+ */
+
+const ASR_DATA = {
+  districtName: {
+    en: "Alluri Sitharama Raju (ASR) District",
+    te: "అల్లూరి సీతారామరాజు (ASR) జిల్లా"
+  },
+  merchantUpi: {
+    vpa: "apsrtc.asr@sbi",
+    name: "APSRTC ASR Self-Ticket",
+    depot: "Paderu & Rampachodavaram Depots"
+  },
+  buses: [
+    {
+      busNo: "AP39Z-4102",
+      routeId: "paderu-vizag",
+      type: "Pallevelugu",
+      crowdLevel: "High Crowd",
+      capacity: 52,
+      onboardCash: 31,
+      departure: "07:30 AM",
+      departure24: "07:30",
+      avgSpeedKmh: 34,
+      conductorName: "K. Apparao"
+    },
+    {
+      busNo: "AP39Z-4419",
+      routeId: "paderu-vizag",
+      type: "Express",
+      crowdLevel: "Full Crowd",
+      capacity: 50,
+      onboardCash: 38,
+      departure: "09:15 AM",
+      departure24: "09:15",
+      avgSpeedKmh: 42,
+      conductorName: "S. Ramana"
+    },
+    {
+      busNo: "AP39Z-5218",
+      routeId: "araku-paderu",
+      type: "Pallevelugu",
+      crowdLevel: "Full Crowd",
+      capacity: 48,
+      onboardCash: 35,
+      departure: "08:45 AM",
+      departure24: "08:45",
+      avgSpeedKmh: 30,
+      conductorName: "M. Satyam"
+    },
+    {
+      busNo: "AP39Z-6034",
+      routeId: "paderu-chintapalli",
+      type: "Ghat Special",
+      crowdLevel: "High Crowd",
+      capacity: 46,
+      onboardCash: 28,
+      departure: "10:00 AM",
+      departure24: "10:00",
+      avgSpeedKmh: 32,
+      conductorName: "B. Naidu"
+    },
+    {
+      busNo: "AP39Z-7180",
+      routeId: "rampa-chintoor",
+      type: "Pallevelugu",
+      crowdLevel: "Moderate",
+      capacity: 50,
+      onboardCash: 22,
+      departure: "11:00 AM",
+      departure24: "11:00",
+      avgSpeedKmh: 33,
+      conductorName: "P. Venkanna"
+    },
+    {
+      busNo: "AP39Z-8095",
+      routeId: "paderu-munchingiputtu",
+      type: "Agency Ordinary",
+      crowdLevel: "Full Crowd",
+      capacity: 44,
+      onboardCash: 34,
+      departure: "01:30 PM",
+      departure24: "13:30",
+      avgSpeedKmh: 28,
+      conductorName: "G. Somaiah"
+    },
+    {
+      busNo: "AP39Z-9122",
+      routeId: "araku-vizag",
+      type: "Express",
+      crowdLevel: "High Crowd",
+      capacity: 52,
+      onboardCash: 33,
+      departure: "02:15 PM",
+      departure24: "14:15",
+      avgSpeedKmh: 40,
+      conductorName: "V. Krishna"
+    }
+  ],
+  routes: [
+    {
+      id: "paderu-vizag",
+      code: "ASR-101",
+      name: {
+        en: "Paderu ⇄ Visakhapatnam",
+        te: "పాడేరు ⇄ విశాఖపట్నం"
+      },
+      via: "Hukumpeta, Ananthagiri, S.Kota, Kothavalasa",
+      baseFare: 15,
+      perStageFare: 15,
+      expressMultiplier: 1.25,
+      stops: [
+        { id: "pdr", name: { en: "Paderu Bus Stand", te: "పాడేరు బస్ స్టాండ్" }, stage: 0, km: 0, lat: 18.0835, lng: 82.6621 },
+        { id: "hkp", name: { en: "Hukumpeta", te: "హుకుంపేట" }, stage: 1, km: 14, lat: 18.1492, lng: 82.7495 },
+        { id: "vdm", name: { en: "Vaddadi / Chodavaram Cross", te: "వడ్డాది" }, stage: 2, km: 28, lat: 17.9125, lng: 82.8914 },
+        { id: "ang", name: { en: "Ananthagiri", te: "అనంతగిరి" }, stage: 3, km: 42, lat: 18.2297, lng: 83.0122 },
+        { id: "skt", name: { en: "Srungavarapukota (S.Kota)", te: "శృంగవరపుకోట" }, stage: 5, km: 64, lat: 18.1117, lng: 83.1404 },
+        { id: "ktv", name: { en: "Kothavalasa", te: "కొత్తవలస" }, stage: 6, km: 82, lat: 17.8938, lng: 83.1846 },
+        { id: "vzg", name: { en: "Visakhapatnam (RTC Complex)", te: "విశాఖపట్నం (RTC కాంప్లెక్స్)" }, stage: 8, km: 108, lat: 17.7231, lng: 83.3068 }
+      ]
+    },
+    {
+      id: "araku-paderu",
+      code: "ASR-104",
+      name: {
+        en: "Araku Valley ⇄ Paderu",
+        te: "అరకు లోయ ⇄ పాడేరు"
+      },
+      via: "Dumbriguda, Kinchumanda, Hukumpeta",
+      baseFare: 15,
+      perStageFare: 12,
+      expressMultiplier: 1.2,
+      stops: [
+        { id: "ark", name: { en: "Araku Bus Station", te: "అరకు బస్ స్టేషన్" }, stage: 0, km: 0, lat: 18.3273, lng: 82.8775 },
+        { id: "dmb", name: { en: "Dumbriguda", te: "డుంబ్రిగుడ" }, stage: 1, km: 11, lat: 18.2932, lng: 82.8012 },
+        { id: "kcm", name: { en: "Kinchumanda", te: "కించుమండ" }, stage: 2, km: 20, lat: 18.2254, lng: 82.7715 },
+        { id: "hkp2", name: { en: "Hukumpeta", te: "హుకుంపేట" }, stage: 3, km: 32, lat: 18.1492, lng: 82.7495 },
+        { id: "pdr2", name: { en: "Paderu", te: "పాడేరు" }, stage: 4, km: 45, lat: 18.0835, lng: 82.6621 }
+      ]
+    },
+    {
+      id: "paderu-chintapalli",
+      code: "ASR-202",
+      name: {
+        en: "Paderu ⇄ Chintapalli ⇄ Lambasingi",
+        te: "పాడేరు ⇄ చింతపల్లి ⇄ లంబసింగి"
+      },
+      via: "G.Madugula, Lothugedda, Tajangi",
+      baseFare: 15,
+      perStageFare: 14,
+      expressMultiplier: 1.2,
+      stops: [
+        { id: "pdr3", name: { en: "Paderu", te: "పాడేరు" }, stage: 0, km: 0, lat: 18.0835, lng: 82.6621 },
+        { id: "gmd", name: { en: "G. Madugula", te: "జి. మాడుగుల" }, stage: 2, km: 22, lat: 17.9974, lng: 82.5593 },
+        { id: "ltg", name: { en: "Lothugedda", te: "లోతుగెడ్డ" }, stage: 3, km: 35, lat: 17.9261, lng: 82.4598 },
+        { id: "ctp", name: { en: "Chintapalli", te: "చింతపల్లి" }, stage: 4, km: 52, lat: 17.8716, lng: 82.3522 },
+        { id: "tjg", name: { en: "Tajangi", te: "తాజంగి" }, stage: 5, km: 62, lat: 17.8351, lng: 82.4384 },
+        { id: "lmb", name: { en: "Lambasingi", te: "లంబసింగి" }, stage: 6, km: 72, lat: 17.8195, lng: 82.4872 },
+        { id: "nrp", name: { en: "Narsipatnam", te: "నర్సీపట్నం" }, stage: 8, km: 102, lat: 17.6672, lng: 82.6124 }
+      ]
+    },
+    {
+      id: "rampa-chintoor",
+      code: "ASR-305",
+      name: {
+        en: "Rampachodavaram ⇄ Maredumilli ⇄ Chintoor",
+        te: "రంపచోడవరం ⇄ మారేడుమిల్లి ⇄ చింతూరు"
+      },
+      via: "Devarapalli, Maredumilli, Mothugudem",
+      baseFare: 15,
+      perStageFare: 15,
+      expressMultiplier: 1.2,
+      stops: [
+        { id: "rcd", name: { en: "Rampachodavaram", te: "రంపచోడవరం" }, stage: 0, km: 0, lat: 17.4418, lng: 81.7782 },
+        { id: "dvp", name: { en: "Devarapalli", te: "దేవరపల్లి" }, stage: 1, km: 12, lat: 17.5082, lng: 81.7419 },
+        { id: "mrd", name: { en: "Maredumilli", te: "మారేడుమిల్లి" }, stage: 2, km: 28, lat: 17.5993, lng: 81.7165 },
+        { id: "mtg", name: { en: "Mothugudem", te: "మోతుగూడెం" }, stage: 4, km: 56, lat: 17.7782, lng: 81.5764 },
+        { id: "cnt", name: { en: "Chintoor", te: "చింతూరు" }, stage: 6, km: 84, lat: 17.7346, lng: 81.3665 }
+      ]
+    },
+    {
+      id: "paderu-munchingiputtu",
+      code: "ASR-408",
+      name: {
+        en: "Paderu ⇄ Pedabayalu ⇄ Munchingiputtu",
+        te: "పాడేరు ⇄ పెదబయలు ⇄ ముంచింగిపుట్టు"
+      },
+      via: "Gomangi, Pedabayalu, Kilagada",
+      baseFare: 15,
+      perStageFare: 12,
+      expressMultiplier: 1.15,
+      stops: [
+        { id: "pdr4", name: { en: "Paderu", te: "పాడేరు" }, stage: 0, km: 0, lat: 18.0835, lng: 82.6621 },
+        { id: "gmg", name: { en: "Gomangi", te: "గోమంగి" }, stage: 1, km: 16, lat: 18.1445, lng: 82.5892 },
+        { id: "pbl", name: { en: "Pedabayalu", te: "పెదబయలు" }, stage: 2, km: 31, lat: 18.2116, lng: 82.5174 },
+        { id: "klg", name: { en: "Kilagada", te: "కిలగాడ" }, stage: 3, km: 44, lat: 18.2948, lng: 82.4631 },
+        { id: "mcp", name: { en: "Munchingiputtu", te: "ముంచింగిపుట్టు" }, stage: 5, km: 64, lat: 18.3662, lng: 82.4958 }
+      ]
+    },
+    {
+      id: "araku-vizag",
+      code: "ASR-501",
+      name: {
+        en: "Araku Valley ⇄ Borra Caves ⇄ Visakhapatnam",
+        te: "అరకు లోయ ⇄ బొర్రా గుహలు ⇄ విశాఖపట్నం"
+      },
+      via: "Ananthagiri, Borra Caves, S.Kota",
+      baseFare: 20,
+      perStageFare: 16,
+      expressMultiplier: 1.25,
+      stops: [
+        { id: "ark2", name: { en: "Araku Valley", te: "అరకు లోయ" }, stage: 0, km: 0, lat: 18.3273, lng: 82.8775 },
+        { id: "ang2", name: { en: "Ananthagiri", te: "అనంతగిరి" }, stage: 2, km: 24, lat: 18.2297, lng: 83.0122 },
+        { id: "brr", name: { en: "Borra Caves Gate", te: "బొర్రా గుహలు" }, stage: 3, km: 36, lat: 18.2804, lng: 83.0391 },
+        { id: "skt2", name: { en: "S.Kota", te: "ఎస్.కోట" }, stage: 5, km: 68, lat: 18.1117, lng: 83.1404 },
+        { id: "ktv2", name: { en: "Kothavalasa", te: "కొత్తవలస" }, stage: 6, km: 86, lat: 17.8938, lng: 83.1846 },
+        { id: "vzg2", name: { en: "Visakhapatnam", te: "విశాఖపట్నం" }, stage: 8, km: 114, lat: 17.7231, lng: 83.3068 }
+      ]
+    }
+  ]
+};
